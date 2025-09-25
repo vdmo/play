@@ -8,7 +8,7 @@
     </head>
     <body>
         <div id="main-controls">
-            <h1>leSssGo</h1>
+            <h1>LesssGo Play</h1>
             <button id="open-output">Open Output Window</button>
             <div id="layers-container"></div>
         </div>
@@ -16,7 +16,33 @@
         <script src="butterchurn-src/dist/butterchurn.min.js"></script>
         <script src="https://unpkg.com/lodash@4.17.21/lodash.min.js"></script>
         <script src="https://unpkg.com/butterchurn-presets@3.0.0-beta.4/dist/all.js"></script>
-        <script src="https://unpkg.com/interactive-shader-format@1.0.0/dist/interactive-shader-format.min.js"></script>
+        <!-- ISF Library (Local Copy) -->
+        <script src="isf-lib.js"></script>
+        <script>
+        // Check if ISF library loaded successfully
+        if (typeof interactiveShaderFormat !== 'undefined') {
+          console.log('ISF library loaded successfully (local version)');
+          console.log('Available after load:', {
+            ISFRenderer: typeof ISFRenderer,
+            'window.ISFRenderer': typeof window.ISFRenderer,
+            'interactiveShaderFormat': typeof interactiveShaderFormat,
+            'window.interactiveShaderFormat': typeof window.interactiveShaderFormat,
+            'interactiveShaderFormat.Renderer': typeof interactiveShaderFormat.Renderer
+          });
+          
+          // Make ISFRenderer globally available
+          if (typeof ISFRenderer === 'undefined' && interactiveShaderFormat.Renderer) {
+            window.ISFRenderer = interactiveShaderFormat.Renderer;
+            console.log('Set window.ISFRenderer from interactiveShaderFormat.Renderer');
+          }
+        } else {
+          console.log('ISF library failed to load (falling back to fallback renderer)');
+        }
+        </script>
+        <!-- Improved ISF Implementation -->
+        <script src="isf-improved.js"></script>
+        <!-- Fallback ISF Implementation -->
+        <script src="isf-fallback.js"></script>
         <script src="app.js"></script>
     </body>
 </html>

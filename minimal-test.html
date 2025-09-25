@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Minimal Test</title>
+    <style>
+        body { font-family: sans-serif; background: #222; color: #eee; padding: 20px; }
+        .layer { border: 1px solid #444; padding: 10px; margin: 10px 0; }
+        #status { background: #333; padding: 10px; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>LessGo Minimal Test</h1>
+    <div id="status">Starting...</div>
+    <div id="main-controls">
+        <h2>Main Controls</h2>
+        <button id="open-output">Open Output Window</button>
+        <div id="layers-container"></div>
+    </div>
+
+    <script>
+        console.log('Script started');
+        document.getElementById('status').innerHTML = 'Script started';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOM loaded');
+            document.getElementById('status').innerHTML = 'DOM loaded';
+            
+            try {
+                const layersContainer = document.getElementById('layers-container');
+                const openOutputBtn = document.getElementById('open-output');
+                
+                console.log('Elements found:', {
+                    layersContainer: !!layersContainer,
+                    openOutputBtn: !!openOutputBtn
+                });
+                
+                if (!layersContainer) {
+                    document.getElementById('status').innerHTML = 'ERROR: layers-container not found!';
+                    return;
+                }
+                
+                document.getElementById('status').innerHTML = 'Creating layers...';
+                
+                // Create layers
+                for (let i = 0; i < 4; i++) {
+                    console.log(`Creating layer ${i + 1}`);
+                    
+                    const layerEl = document.createElement('div');
+                    layerEl.className = 'layer';
+                    layerEl.innerHTML = `
+                        <h3>Layer ${i + 1}</h3>
+                        <div>
+                            <label>Opacity:</label>
+                            <input type="range" min="0" max="1" value="1" step="0.01">
+                            <input type="file" accept=".gif,.mp4,.isf">
+                            <button>Load MilkDrop Presets</button>
+                            <button>Load ISF</button>
+                        </div>
+                        <div style="width:200px;height:150px;background:#000;border:1px solid #666;margin-top:5px;">Preview</div>
+                    `;
+                    
+                    layersContainer.appendChild(layerEl);
+                    console.log(`Layer ${i + 1} added`);
+                }
+                
+                document.getElementById('status').innerHTML = `SUCCESS: ${layersContainer.children.length} layers created!`;
+                console.log('All layers created successfully');
+                
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('status').innerHTML = `ERROR: ${error.message}`;
+            }
+        });
+    </script>
+</body>
+</html>

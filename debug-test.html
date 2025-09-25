@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Test</title>
+    <style>
+        body { font-family: sans-serif; background: #222; color: #eee; }
+        .layer { border: 1px solid #444; padding: 10px; margin: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Debug Test</h1>
+    <div id="status">Loading...</div>
+    <div id="layers-container"></div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        console.log('DOM loaded');
+        document.getElementById('status').textContent = 'DOM loaded';
+        
+        const layersContainer = document.getElementById('layers-container');
+        console.log('layersContainer:', layersContainer);
+        
+        if (!layersContainer) {
+            console.error('layers-container not found!');
+            document.getElementById('status').textContent = 'ERROR: layers-container not found!';
+            return;
+        }
+        
+        for (let i = 0; i < 4; i++) {
+            console.log(`Creating layer ${i + 1}`);
+            const layerEl = document.createElement('div');
+            layerEl.className = 'layer';
+            layerEl.innerHTML = `
+                <h3>Layer ${i + 1}</h3>
+                <input type="file" accept=".gif,.mp4,.isf">
+                <button>Load MilkDrop Presets</button>
+                <button>Load ISF</button>
+                <div style="width:200px;height:150px;background:#000;border:1px solid #666;margin-top:5px;">Preview</div>
+            `;
+            layersContainer.appendChild(layerEl);
+            console.log(`Layer ${i + 1} created and appended`);
+        }
+        
+        document.getElementById('status').textContent = 'All layers created successfully!';
+        console.log('All done!');
+    });
+    </script>
+</body>
+</html>
